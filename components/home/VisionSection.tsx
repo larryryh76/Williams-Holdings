@@ -65,10 +65,12 @@ export function VisionSection() {
                   Our mission
                 </p>
                 <p className="mt-3 max-w-xl text-[15px] leading-[1.8] text-ink-soft">
-                  To deliver practical, high-quality services in technology,
-                  education, people development, recruitment, AI, marketing and
-                  customer experience that create lasting value for individuals,
-                  businesses and communities.
+                  To deliver practical, high-quality services across all eight
+                  disciplines — Technology; Training & Education; Mentorship &
+                  Coaching; Recruitment & Staffing; AI Solutions; Social Media
+                  Management; Business Consultancy; and Customer Service
+                  Solutions — creating lasting value for individuals, businesses
+                  and communities.
                 </p>
               </div>
             </Reveal>
