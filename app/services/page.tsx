@@ -110,7 +110,7 @@ export default function ServicesPage() {
           </div>
 
           <div className="mt-14 flex flex-col justify-between gap-4 border-t border-cream-100/15 pt-5 text-[9px] uppercase tracking-[0.18em] text-sage-300/50 sm:flex-row">
-            <span>Technology · Education · People · Recruitment · AI · Marketing · CX</span>
+            <span>{services.map((service) => service.title).join(" · ")}</span>
             <span>Explore the directory</span>
           </div>
         </div>
