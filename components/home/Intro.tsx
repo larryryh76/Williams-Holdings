@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { sitePhotos } from "@/lib/photography";
+import { services } from "@/lib/services";
 
 export function Intro() {
   return (
@@ -113,23 +114,15 @@ export function Intro() {
                   Where we focus
                 </p>
                 <ul className="mt-4 grid grid-cols-1 gap-x-5 gap-y-2.5 sm:grid-cols-1">
-                  {[
-                    "Technology",
-                    "Education",
-                    "People development",
-                    "Recruitment",
-                    "Artificial intelligence",
-                    "Marketing",
-                    "Customer experience",
-                  ].map((item, index) => (
+                  {services.map((service) => (
                     <li
-                      key={item}
+                      key={service.slug}
                       className="flex items-baseline gap-3 text-[13px] text-ink-soft"
                     >
                       <span className="font-serif text-[11px] italic text-forest-600">
-                        0{index + 1}
+                        {service.number}
                       </span>
-                      {item}
+                      {service.title}
                     </li>
                   ))}
                 </ul>
@@ -137,9 +130,9 @@ export function Intro() {
 
               <Reveal delay={0.16}>
                 <p className="text-[15px] leading-[1.8] text-ink-soft">
-                  We work across technology, education, people development,
-                  recruitment, artificial intelligence, marketing and customer
-                  experience.
+                  We work across all eight service areas: {services.map((service, index) =>
+                    `${index === 0 ? "" : index === services.length - 1 ? " and " : ", "}${service.title}`
+                  )}.
                 </p>
                 <p className="mt-5 border-l border-forest-950/15 pl-5 text-[13px] leading-[1.75] text-ink-soft/80">
                   One group, built so that each service can stand alone — and
