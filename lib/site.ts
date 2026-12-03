@@ -76,7 +76,7 @@ export const navigation = [
 ];
 
 export const sectorSummary =
-  "Technology · Education · People development · Recruitment · AI · Marketing · Customer experience";
+  "Technology · Training & Education · Mentorship & Coaching · Recruitment & Staffing · AI Solutions · Social Media Management · Business Consultancy · Customer Service Solutions";
 
 export const contactDetails = siteConfig.contact;
 
