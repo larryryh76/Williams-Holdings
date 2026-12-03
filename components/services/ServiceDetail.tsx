@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import type { Service } from "@/lib/services";
 import { getRelatedServices } from "@/lib/services";
+import { getServicePhotography } from "@/lib/photography";
 import { ServiceHero } from "./ServiceHero";
 import { ServiceIcon } from "./ServiceIcon";
 import { ServiceMotif } from "./ServiceMotif";
@@ -17,6 +19,8 @@ type ServiceDetailProps = {
 export function ServiceDetail({ service }: ServiceDetailProps) {
   const contactLink = `/contact?service=${service.slug}&intent=${service.intent}`;
   const related = getRelatedServices(service.slug, 3);
+  const photography = getServicePhotography(service.slug);
+  const imageFirst = Number(service.number) % 2 === 0;
 
   return (
     <>
@@ -27,51 +31,92 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
         className="relative scroll-mt-28 overflow-hidden bg-cream-100"
       >
         <div className="page-shell py-20 sm:py-24 lg:py-28">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-4">
-              <div className="lg:sticky lg:top-32">
-                <Reveal>
-                  <Eyebrow>01 / What it is</Eyebrow>
-                  <h2 className="mt-6 text-[clamp(2.2rem,3.7vw,3.4rem)] font-medium leading-[1.02] tracking-[-0.04em]">
-                    A practical answer to a real need.
-                  </h2>
-                </Reveal>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+            <div
+              className={`lg:col-span-7 ${
+                imageFirst ? "lg:col-start-6" : "lg:col-start-1"
+              }`}
+            >
+              <Reveal>
+                <Eyebrow>01 / What it is</Eyebrow>
+                <h2 className="mt-6 max-w-[12ch] text-[clamp(2.2rem,3.7vw,3.4rem)] font-medium leading-[1.02] tracking-[-0.04em]">
+                  A practical answer to a real need.
+                </h2>
+              </Reveal>
+
+              <div className="mt-8">
+                {service.whatItIs.map((paragraph, index) => (
+                  <Reveal key={paragraph} delay={index * 0.06}>
+                    <p
+                      className={
+                        index === 0
+                          ? "text-[clamp(1.3rem,2.2vw,1.8rem)] leading-[1.45] tracking-[-0.02em] text-ink"
+                          : "mt-6 text-[15px] leading-[1.8] text-ink-soft sm:text-base"
+                      }
+                    >
+                      {paragraph}
+                    </p>
+                  </Reveal>
+                ))}
+
+                {service.example ? (
+                  <Reveal delay={0.12}>
+                    <div className="relative mt-10 border border-forest-950/12 bg-[#eceee2] p-6 sm:p-8">
+                      <span
+                        className="pointer-events-none absolute right-5 top-2 font-serif text-[6rem] italic leading-none text-forest-800/10"
+                        aria-hidden="true"
+                      >
+                        &ldquo;
+                      </span>
+                      <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-forest-700">
+                        Example
+                      </p>
+                      <p className="mt-3 max-w-2xl font-serif text-[1.35rem] italic leading-[1.4] text-forest-950 sm:text-[1.55rem]">
+                        {service.example}
+                      </p>
+                    </div>
+                  </Reveal>
+                ) : null}
               </div>
             </div>
 
-            <div className="lg:col-span-8">
-              {service.whatItIs.map((paragraph, index) => (
-                <Reveal key={paragraph} delay={index * 0.06}>
-                  <p
-                    className={
-                      index === 0
-                        ? "text-[clamp(1.35rem,2.4vw,2rem)] leading-[1.45] tracking-[-0.02em] text-ink"
-                        : "mt-6 text-[15px] leading-[1.8] text-ink-soft sm:text-base"
-                    }
-                  >
-                    {paragraph}
-                  </p>
-                </Reveal>
-              ))}
-
-              {service.example ? (
-                <Reveal delay={0.12}>
-                  <div className="relative mt-10 border border-forest-950/12 bg-[#eceee2] p-6 sm:p-8">
-                    <span
-                      className="pointer-events-none absolute right-5 top-2 font-serif text-[6rem] italic leading-none text-forest-800/10"
+            <div
+              className={`lg:col-span-4 ${
+                imageFirst ? "lg:col-start-1" : "lg:col-start-9"
+              }`}
+            >
+              <Reveal delay={0.1} className="lg:sticky lg:top-28">
+                <figure className="relative overflow-hidden bg-forest-900 shadow-soft">
+                  <div className="relative aspect-[4/5] overflow-hidden">
+                    <Image
+                      src={photography.detail.src}
+                      alt={photography.detail.alt}
+                      fill
+                      sizes="(max-width: 1023px) 100vw, 34vw"
+                      quality={82}
+                      className="object-cover"
+                      style={{
+                        objectPosition:
+                          photography.detailPosition ??
+                          photography.detail.position,
+                      }}
+                    />
+                    <div
+                      className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,18,12,0.82)_0%,rgba(7,18,12,0.04)_44%,transparent_72%)]"
                       aria-hidden="true"
-                    >
-                      &ldquo;
-                    </span>
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-forest-700">
-                      Example
-                    </p>
-                    <p className="mt-3 max-w-2xl font-serif text-[1.35rem] italic leading-[1.4] text-forest-950 sm:text-[1.55rem]">
-                      {service.example}
-                    </p>
+                    />
+                    <figcaption className="absolute inset-x-0 bottom-0 p-5 text-cream-100">
+                      <span className="flex items-center gap-3 text-[8px] font-semibold uppercase tracking-[0.2em] text-sage-200/80">
+                        <span className="h-px w-6 bg-sage-300/60" aria-hidden="true" />
+                        In practice
+                      </span>
+                      <p className="mt-2 font-serif text-[1.35rem] italic leading-tight text-cream-50">
+                        {service.discipline}
+                      </p>
+                    </figcaption>
                   </div>
-                </Reveal>
-              ) : null}
+                </figure>
+              </Reveal>
             </div>
           </div>
         </div>

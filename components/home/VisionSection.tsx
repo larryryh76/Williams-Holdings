@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
+import { sitePhotos } from "@/lib/photography";
 
 const values = [
   {
@@ -28,31 +30,50 @@ const values = [
 
 export function VisionSection() {
   return (
-    <section className="relative overflow-hidden bg-[#e9ecdf]">
+    <section className="relative overflow-hidden bg-cream-100">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-forest-950/10"
         aria-hidden="true"
       />
       <div className="page-shell relative z-[2] py-20 sm:py-24 lg:py-32">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-6">
             <Reveal>
-              <Eyebrow>03 / Our vision</Eyebrow>
-              <h2 className="mt-6 max-w-[12ch] text-[clamp(2.8rem,5vw,4.9rem)] font-medium leading-[0.98] tracking-[-0.045em] text-forest-950">
+              <Eyebrow>04 / Vision &amp; mission</Eyebrow>
+              <h2 className="mt-6 max-w-[12ch] text-[clamp(2.8rem,5vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.045em] text-forest-950">
                 An empire of businesses, built around{" "}
                 <span className="serif-accent text-forest-700">real needs.</span>
               </h2>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <blockquote className="mt-8 border-l border-forest-950/20 pl-5 text-[15px] leading-[1.8] text-ink-soft sm:text-base">
-                To build an empire of businesses that solve real human problems,
-                create opportunities and make life and work easier for people and
-                organisations.
-              </blockquote>
+              <div className="mt-9 border-t border-forest-950/15 pt-6">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-forest-700">
+                  Our vision
+                </p>
+                <blockquote className="mt-3 max-w-xl font-serif text-[clamp(1.5rem,2.5vw,2.15rem)] italic leading-[1.28] text-forest-950">
+                  To build an empire of businesses that solve real human
+                  problems, create opportunities and make life and work easier
+                  for people and organisations.
+                </blockquote>
+              </div>
             </Reveal>
 
             <Reveal delay={0.16}>
+              <div className="mt-8 border-t border-forest-950/15 pt-6">
+                <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-forest-700">
+                  Our mission
+                </p>
+                <p className="mt-3 max-w-xl text-[15px] leading-[1.8] text-ink-soft">
+                  To deliver practical, high-quality services in technology,
+                  education, people development, recruitment, AI, marketing and
+                  customer experience that create lasting value for individuals,
+                  businesses and communities.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.22}>
               <Link
                 href="/about"
                 className="group mt-8 inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.19em] text-forest-800"
@@ -65,59 +86,53 @@ export function VisionSection() {
             </Reveal>
           </div>
 
-          <div className="lg:col-span-6 lg:col-start-7">
-            <Reveal delay={0.1} className="h-full">
-              <div className="forest-panel relative flex min-h-[460px] flex-col justify-between overflow-hidden p-7 text-cream-100 shadow-soft sm:p-9 lg:min-h-[500px]">
-                <div className="world-map-light pointer-events-none absolute inset-0 opacity-[0.11]" aria-hidden="true" />
-                <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-cream-100/10" aria-hidden="true" />
-                <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full border border-cream-100/[0.07]" aria-hidden="true" />
-                <div className="grain-overlay-dark" aria-hidden="true" />
-
-                <div className="relative z-[1] flex items-center justify-between gap-4">
-                  <span className="text-[9px] font-semibold uppercase tracking-[0.22em] text-sage-300/75">
-                    Global outlook
-                  </span>
-                  <span className="font-serif text-sm italic text-sage-300/60">
-                    08 disciplines
-                  </span>
-                </div>
-
-                <div className="relative z-[1] my-12 grid gap-7 sm:grid-cols-2">
-                  <div>
-                    <h3 className="text-lg font-medium tracking-[-0.02em]">
-                      For individuals
-                    </h3>
-                    <p className="mt-2.5 text-[13px] leading-[1.75] text-sage-200/75">
-                      Learn, earn, grow and work better with services built around
-                      your next step.
-                    </p>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <Reveal delay={0.1}>
+              <figure className="relative">
+                <div className="relative aspect-[4/5] overflow-hidden bg-forest-900 shadow-soft">
+                  <Image
+                    src={sitePhotos.homeVision.src}
+                    alt={sitePhotos.homeVision.alt}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 40vw"
+                    quality={82}
+                    className="object-cover"
+                    style={{ objectPosition: sitePhotos.homeVision.position }}
+                  />
+                  <div
+                    className="absolute inset-0 bg-[linear-gradient(to_top,rgba(8,20,13,0.82)_0%,rgba(8,20,13,0.05)_45%,transparent_72%)]"
+                    aria-hidden="true"
+                  />
+                  <div className="absolute left-5 top-5 flex items-center gap-2 border border-cream-100/30 bg-forest-950/35 px-3 py-2 text-[8px] font-semibold uppercase tracking-[0.18em] text-cream-100/80 backdrop-blur-sm">
+                    <span className="h-1.5 w-1.5 rounded-full bg-sage-300" aria-hidden="true" />
+                    One group · Eight disciplines
                   </div>
-                  <div>
-                    <h3 className="text-lg font-medium tracking-[-0.02em]">
-                      For organisations
-                    </h3>
-                    <p className="mt-2.5 text-[13px] leading-[1.75] text-sage-200/75">
-                      Hire, perform and serve customers better with practical
-                      support across technology, people and growth.
+                  <figcaption className="absolute inset-x-0 bottom-0 p-6 text-cream-100">
+                    <p className="max-w-[16rem] font-serif text-[1.5rem] italic leading-[1.24] text-cream-50">
+                      A conversation about what comes next.
                     </p>
-                  </div>
+                  </figcaption>
                 </div>
 
-                <div className="relative z-[1] border-t border-cream-100/15 pt-6">
-                  <p className="max-w-md font-serif text-[1.45rem] italic leading-[1.25] text-cream-100/90 sm:text-[1.6rem]">
-                    A global outlook, with particular attention to the African
-                    market.
-                  </p>
-                  <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-sage-400">
-                    Williams Holdings
-                  </p>
+                <div className="absolute -bottom-7 -right-3 hidden w-[9.5rem] overflow-hidden border-[6px] border-cream-100 shadow-[0_22px_55px_-28px_rgba(8,20,13,0.55)] sm:block lg:-right-6 lg:w-[11rem]">
+                  <div className="relative aspect-[3/4]">
+                    <Image
+                      src={sitePhotos.homeVisionInset.src}
+                      alt={sitePhotos.homeVisionInset.alt}
+                      fill
+                      sizes="180px"
+                      quality={80}
+                      className="object-cover"
+                      style={{ objectPosition: sitePhotos.homeVisionInset.position }}
+                    />
+                  </div>
                 </div>
-              </div>
+              </figure>
             </Reveal>
           </div>
         </div>
 
-        <div className="mt-16 grid border-t border-forest-950/15 sm:mt-20 md:grid-cols-5">
+        <div className="mt-20 grid border-t border-forest-950/15 sm:mt-24 md:grid-cols-5">
           {values.map((value, index) => (
             <Reveal
               key={value.title}

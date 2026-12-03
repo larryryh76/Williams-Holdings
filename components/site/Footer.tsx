@@ -27,17 +27,17 @@ export function Footer() {
               className="inline-flex items-center gap-4"
               aria-label="Williams Holdings — home"
             >
-              <span className="flex h-[76px] w-[76px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-cream-100 p-2.5 shadow-[0_20px_45px_-22px_rgba(0,0,0,0.8)]">
+              <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full bg-cream-100 p-3 shadow-[0_20px_45px_-22px_rgba(0,0,0,0.8)] sm:h-28 sm:w-28 sm:p-3.5">
                 <Image
                   src="/brand/williams-holdings-emblem.png"
                   alt="Williams Holdings emblem"
                   width={534}
                   height={672}
-                  sizes="76px"
+                  sizes="112px"
                   className="h-full w-auto object-contain"
                 />
               </span>
-              <span className="flex flex-col text-[11px] font-extrabold leading-[1.2] tracking-[0.24em]">
+              <span className="flex flex-col text-[13px] font-extrabold leading-[1.2] tracking-[0.24em] sm:text-[15px]">
                 <span>WILLIAMS</span>
                 <span>HOLDINGS</span>
               </span>

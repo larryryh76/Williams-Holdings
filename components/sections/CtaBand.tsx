@@ -84,13 +84,13 @@ export function CtaBand({
 
         <div className="mt-16 flex items-center justify-between gap-6 border-t border-cream-100/10 pt-6 sm:mt-20">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-cream-100 p-1">
+            <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-cream-100 p-1.5">
               <Image
                 src="/brand/williams-holdings-emblem.png"
                 alt=""
                 width={534}
                 height={672}
-                sizes="40px"
+                sizes="48px"
                 className="h-full w-auto object-contain"
               />
             </span>

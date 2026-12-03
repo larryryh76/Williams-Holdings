@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import {
@@ -9,7 +10,8 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { createPageMetadata } from "@/lib/metadata";
-import { siteConfig, socialProfiles } from "@/lib/site";
+import { siteConfig, socialProfiles, phoneHref } from "@/lib/site";
+import { sitePhotos } from "@/lib/photography";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactDetails } from "@/components/site/ContactDetails";
 import { SocialLinks } from "@/components/site/SocialLinks";
@@ -114,55 +116,111 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
       />
 
-      <section className="light-atmosphere relative overflow-hidden pb-14 pt-[104px] sm:pb-16 lg:pb-20 lg:pt-[132px]">
-        <div className="grain-overlay" aria-hidden="true" />
+      <section className="relative overflow-hidden bg-forest-950 text-cream-100">
+        <div className="grain-overlay-dark" aria-hidden="true" />
         <div
-          className="pointer-events-none absolute -right-44 top-24 h-[38rem] w-[38rem] rounded-full border border-forest-950/[0.08]"
+          className="pointer-events-none absolute -right-44 top-24 h-[38rem] w-[38rem] rounded-full border border-cream-100/[0.07]"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -right-24 top-44 h-[27rem] w-[27rem] rounded-full border border-forest-950/[0.06]"
+          className="pointer-events-none absolute -right-24 top-44 h-[27rem] w-[27rem] rounded-full border border-cream-100/[0.05]"
           aria-hidden="true"
         />
 
-        <div className="page-shell relative z-[2]">
-          <Breadcrumbs items={[{ label: "Contact" }]} className="mb-10 lg:mb-14" />
+        <div className="page-shell relative z-[2] pb-14 pt-[104px] sm:pb-16 lg:pb-20 lg:pt-[132px]">
+          <Breadcrumbs
+            items={[{ label: "Contact" }]}
+            tone="light"
+            className="mb-10 lg:mb-14"
+          />
 
-          <div className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
-              <Eyebrow>Contact Williams Holdings</Eyebrow>
-              <h1 className="mt-6 max-w-[11ch] text-[clamp(3rem,7vw,6.6rem)] font-medium leading-[0.93] tracking-[-0.05em] text-forest-950">
-                Get in <span className="serif-accent text-forest-700">Touch</span>
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-6">
+              <Eyebrow tone="light">Contact Williams Holdings</Eyebrow>
+              <h1 className="mt-6 max-w-[10ch] text-[clamp(3rem,6.4vw,6.1rem)] font-medium leading-[0.93] tracking-[-0.05em]">
+                Get in <span className="serif-accent text-sage-300">Touch</span>
               </h1>
+              <p className="mt-7 max-w-md text-[15px] leading-[1.8] text-sage-200/75 sm:text-base">
+                Whether you want to learn a skill, hire talent, build a solution
+                or grow your business, we would love to hear from you.
+              </p>
+              <a
+                href="#enquiry-form"
+                className="group mt-8 inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-cream-100/75 transition-colors hover:text-cream-50"
+              >
+                Start your enquiry
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-cream-100/25 transition-all duration-500 group-hover:border-cream-100/60 group-hover:bg-cream-100/10">
+                  <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </span>
+              </a>
             </div>
 
-            <div className="lg:col-span-5">
-              <Reveal delay={0.08}>
-                <p className="max-w-md text-[16px] leading-[1.8] text-ink-soft sm:text-[17px]">
-                  Whether you want to learn a skill, hire talent, build a solution
-                  or grow your business, we would love to hear from you.
-                </p>
-                <a
-                  href="#enquiry-form"
-                  className="group mt-7 inline-flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-forest-800"
-                >
-                  Start your enquiry
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-forest-950/20 transition-all duration-500 group-hover:bg-forest-950 group-hover:text-cream-50">
-                    <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.6} />
-                  </span>
-                </a>
+            <div className="lg:col-span-5 lg:col-start-8">
+              <Reveal delay={0.1}>
+                <figure className="relative overflow-hidden border border-cream-100/15">
+                  <div className="relative aspect-[4/5] overflow-hidden">
+                    <Image
+                      src={sitePhotos.contactHero.src}
+                      alt={sitePhotos.contactHero.alt}
+                      fill
+                      loading="eager"
+                      fetchPriority="high"
+                      sizes="(max-width: 1023px) 100vw, 42vw"
+                      className="object-cover"
+                      style={{ objectPosition: sitePhotos.contactHero.position }}
+                    />
+                    <div
+                      className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,18,12,0.72)_0%,transparent_55%)]"
+                      aria-hidden="true"
+                    />
+                    <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 p-5 text-[9px] font-semibold uppercase tracking-[0.2em] text-cream-100 sm:p-6">
+                      <span className="h-px w-7 bg-sage-300/60" aria-hidden="true" />
+                      A conversation starts here
+                    </figcaption>
+                  </div>
+                </figure>
               </Reveal>
             </div>
           </div>
 
-          <div className="mt-12 grid border-t border-forest-950/12 pt-6 sm:grid-cols-3 sm:gap-6">
+          <div className="mt-14 grid gap-4 border-t border-cream-100/15 pt-5 sm:grid-cols-3 sm:gap-6">
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              className="text-[10px] leading-[1.8] text-sage-300/65 transition-colors hover:text-cream-50"
+            >
+              <span className="block text-[8px] uppercase tracking-[0.2em] text-sage-300/45">
+                Email
+              </span>
+              <span className="mt-1 block break-words">{siteConfig.contact.email}</span>
+            </a>
+            <a
+              href={phoneHref(siteConfig.contact.phone)}
+              className="text-[10px] leading-[1.8] text-sage-300/65 transition-colors hover:text-cream-50 sm:text-center"
+            >
+              <span className="block text-[8px] uppercase tracking-[0.2em] text-sage-300/45">
+                Phone
+              </span>
+              <span className="mt-1 block">{siteConfig.contact.phone}</span>
+            </a>
+            <p className="text-[10px] uppercase leading-[1.8] tracking-[0.18em] text-sage-300/55 sm:text-right">
+              Global outlook
+              <br />
+              African market focus
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-forest-950/10 bg-cream-100">
+        <div className="page-shell py-10 sm:py-12">
+          <div className="grid gap-px border border-forest-950/12 bg-forest-950/12 sm:grid-cols-3">
             {pathways.map((pathway, index) => {
               const Icon = pathway.icon;
               return (
                 <Reveal key={pathway.label} delay={index * 0.05}>
                   <Link
                     href={pathway.href}
-                    className="group flex h-full items-start gap-3 border-b border-forest-950/10 py-4 sm:border-b-0 sm:py-0"
+                    className="group flex h-full items-start gap-3 bg-cream-100 p-5 transition-colors duration-500 hover:bg-cream-50 sm:p-6"
                   >
                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-forest-950/15 text-forest-700 transition-colors duration-500 group-hover:bg-forest-950 group-hover:text-cream-50">
                       <Icon className="h-3.5 w-3.5" strokeWidth={1.5} />

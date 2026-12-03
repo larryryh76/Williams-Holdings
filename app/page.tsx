@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { Intro } from "@/components/home/Intro";
 import { ServicesOverview } from "@/components/home/ServicesOverview";
+import { WhyWilliams } from "@/components/home/WhyWilliams";
 import { VisionSection } from "@/components/home/VisionSection";
+import { GlobalOutlook } from "@/components/home/GlobalOutlook";
 import { ClosingCTA } from "@/components/home/ClosingCTA";
 import { createPageMetadata } from "@/lib/metadata";
 import { hasConfiguredSiteUrl, siteConfig, siteUrl, socialProfiles } from "@/lib/site";
@@ -57,7 +59,9 @@ export default function HomePage() {
       <Hero />
       <Intro />
       <ServicesOverview />
+      <WhyWilliams />
       <VisionSection />
+      <GlobalOutlook />
       <ClosingCTA />
     </>
   );
