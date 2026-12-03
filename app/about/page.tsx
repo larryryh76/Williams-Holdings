@@ -305,10 +305,12 @@ export default function AboutPage() {
                     <span className="font-serif text-sm italic text-forest-500">02</span>
                   </div>
                   <p className="mt-7 max-w-lg text-[clamp(1.2rem,1.8vw,1.55rem)] leading-[1.45] tracking-[-0.02em] text-forest-950">
-                    To deliver practical, high-quality services in technology,
-                    education, people development, recruitment, AI, marketing and
-                    customer experience that create lasting value for individuals,
-                    businesses and communities.
+                    To deliver practical, high-quality services across all eight
+                    disciplines — Technology; Training & Education; Mentorship &
+                    Coaching; Recruitment & Staffing; AI Solutions; Social Media
+                    Management; Business Consultancy; and Customer Service
+                    Solutions — creating lasting value for individuals, businesses
+                    and communities.
                   </p>
                 </div>
               </article>
