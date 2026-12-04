@@ -9,6 +9,8 @@ import {
   Copy,
   Loader2,
   Mail,
+  FileUp,
+  X,
 } from "lucide-react";
 import { services } from "@/lib/services";
 import { cn } from "@/lib/utils";
@@ -97,6 +99,8 @@ export function ContactForm({
     message: string;
   } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [cvFile, setCvFile] = useState<File | null>(null);
+  const [cvFileError, setCvFileError] = useState<string | null>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const serviceParam = searchParams.get("service") ?? "";
@@ -202,9 +206,13 @@ export function ContactForm({
     } else if (form.message.trim().length < 10) {
       nextErrors.message = "Please add a little more detail (at least 10 characters).";
     }
+    const cvInvalid = isCv && (!cvFile || cvFile.size > 5 * 1024 * 1024 || !/\\.(pdf|doc|docx)$/i.test(cvFile.name));
+    if (isCv) {
+      setCvFileError(!cvFile ? "Please attach your CV." : cvFile.size > 5 * 1024 * 1024 ? "Your CV must be 5 MB or smaller." : !/\\.(pdf|doc|docx)$/i.test(cvFile.name) ? "Please upload a PDF, DOC or DOCX file." : null);
+    }
     setErrors(nextErrors);
 
-    if (Object.keys(nextErrors).length > 0) {
+    if (Object.keys(nextErrors).length > 0 || cvInvalid) {
       window.requestAnimationFrame(() => {
         const firstInvalid = formRef.current?.querySelector<HTMLElement>(
           '[aria-invalid="true"]',
@@ -250,6 +258,36 @@ export function ContactForm({
     const timeout = window.setTimeout(() => controller.abort(), 20000);
 
     try {
+      if (isCv) {
+        if (!cvFile) {
+          setServerError({ message: "Please attach your CV before submitting." });
+          return;
+        }
+        const cvPayload = new FormData();
+        cvPayload.set("fullName", form.fullName.trim());
+        cvPayload.set("email", form.email.trim());
+        cvPayload.set("phone", form.phone.trim());
+        cvPayload.set("service", selectedService?.title ?? form.service);
+        cvPayload.set("message", form.message.trim());
+        cvPayload.set("website", form.website.trim());
+        cvPayload.set("cv", cvFile);
+        const cvResponse = await fetch("/api/cv-submissions", {
+          method: "POST",
+          body: cvPayload,
+          signal: controller.signal,
+        });
+        const cvData = (await cvResponse.json().catch(() => null)) as { success?: boolean; error?: string } | null;
+        if (!cvResponse.ok || cvData?.success !== true) {
+          setServerError({ message: cvData?.error ?? "We could not send your CV right now. Please try again or email us directly." });
+          return;
+        }
+        setSubmitted(true);
+        setCvFile(null);
+        setCvFileError(null);
+        setForm((current) => ({ ...emptyForm, service: current.service }));
+        return;
+      }
+
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
         headers: {
@@ -517,6 +555,35 @@ export function ContactForm({
             ) : null}
           </div>
         </div>
+
+        {isCv ? (
+          <div className="mt-5">
+            <label className="field-label" htmlFor="cv-upload">
+              Upload your CV <span aria-hidden="true">*</span>
+              <span className="sr-only">(required)</span>
+            </label>
+            <div className="mt-2 border border-dashed border-forest-950/25 bg-cream-100/50 p-4 sm:p-5">
+              <label htmlFor="cv-upload" className="flex cursor-pointer flex-col items-center justify-center gap-2 py-3 text-center">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-forest-950/15 text-forest-700"><FileUp className="h-4 w-4" strokeWidth={1.6} /></span>
+                <span className="text-[12px] font-medium text-forest-950">Choose a CV from your device</span>
+                <span className="text-[11px] text-ink-muted/70">PDF, DOC or DOCX · Maximum 5 MB</span>
+              </label>
+              <input id="cv-upload" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" onChange={(event) => {
+                const selected = event.target.files?.[0] ?? null;
+                setCvFile(selected);
+                setCvFileError(!selected ? null : selected.size > 5 * 1024 * 1024 ? "Your CV must be 5 MB or smaller." : !/\\.(pdf|doc|docx)$/i.test(selected.name) ? "Please upload a PDF, DOC or DOCX file." : null);
+              }} aria-invalid={Boolean(cvFileError)} aria-describedby="cv-upload-hint" />
+              {cvFile ? (
+                <div className="mt-3 flex items-center justify-between gap-3 border-t border-forest-950/10 pt-3">
+                  <span className="flex min-w-0 items-center gap-2 text-[12px] text-forest-950"><FileUp className="h-4 w-4 shrink-0 text-forest-700" /><span className="truncate">{cvFile.name}</span><span className="shrink-0 text-ink-muted/70">({(cvFile.size / (1024 * 1024)).toFixed(2)} MB)</span></span>
+                  <button type="button" onClick={() => { setCvFile(null); setCvFileError(null); const input = document.getElementById("cv-upload") as HTMLInputElement | null; if (input) input.value = ""; }} className="inline-flex shrink-0 items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-ink-muted hover:text-forest-950" aria-label="Remove selected CV"><X className="h-3.5 w-3.5" /> Remove</button>
+                </div>
+              ) : null}
+            </div>
+            <p id="cv-upload-hint" className="mt-2 text-[11px] leading-relaxed text-ink-muted/70">Your CV will be sent privately to the Williams Holdings recruitment inbox.</p>
+            {cvFileError ? <p className="field-error" role="alert">{cvFileError}</p> : null}
+          </div>
+        ) : null}
 
         <div className="mt-5">
           <label className="field-label" htmlFor={FIELD_IDS.message}>
