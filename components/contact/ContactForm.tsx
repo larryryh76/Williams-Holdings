@@ -133,11 +133,11 @@ export function ContactForm({
         eyebrow: "Recruitment pathway · Job seekers",
         title: "Submit your CV",
         description:
-          "Tell us about yourself and include a link to your CV, portfolio or professional profile.",
+          "Tell us about yourself and attach your CV. You can also include a link to your portfolio or professional profile.",
         messageLabel: "About you",
         messagePlaceholder:
-          "Share a short introduction, your area of experience and a link to your CV or professional profile.",
-        messageHint: "Include a working link to your CV or professional profile if you have one.",
+          "Share a short introduction, your area of experience and any relevant portfolio or professional profile link.",
+        messageHint: "Attach your CV above. A portfolio or professional profile link is optional.",
       };
     }
     if (isHire) {
