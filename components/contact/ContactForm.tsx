@@ -206,9 +206,9 @@ export function ContactForm({
     } else if (form.message.trim().length < 10) {
       nextErrors.message = "Please add a little more detail (at least 10 characters).";
     }
-    const cvInvalid = isCv && (!cvFile || cvFile.size > 5 * 1024 * 1024 || !/\\.(pdf|doc|docx)$/i.test(cvFile.name));
+    const cvInvalid = isCv && (!cvFile || cvFile.size > 3 * 1024 * 1024 || !/\.(pdf|doc|docx)$/i.test(cvFile.name));
     if (isCv) {
-      setCvFileError(!cvFile ? "Please attach your CV." : cvFile.size > 5 * 1024 * 1024 ? "Your CV must be 5 MB or smaller." : !/\\.(pdf|doc|docx)$/i.test(cvFile.name) ? "Please upload a PDF, DOC or DOCX file." : null);
+      setCvFileError(!cvFile ? "Please attach your CV." : cvFile.size > 3 * 1024 * 1024 ? "Your CV must be 3 MB or smaller." : !/\.(pdf|doc|docx)$/i.test(cvFile.name) ? "Please upload a PDF, DOC or DOCX file." : null);
     }
     setErrors(nextErrors);
 
@@ -240,7 +240,7 @@ export function ContactForm({
       return;
     }
 
-    if (!deliveryConfigured) {
+    if (!deliveryConfigured && !isCv) {
       setServerError({
         message:
           "We could not send your message right now. Please try again or email us directly.",
@@ -566,12 +566,12 @@ export function ContactForm({
               <label htmlFor="cv-upload" className="flex cursor-pointer flex-col items-center justify-center gap-2 py-3 text-center">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full border border-forest-950/15 text-forest-700"><FileUp className="h-4 w-4" strokeWidth={1.6} /></span>
                 <span className="text-[12px] font-medium text-forest-950">Choose a CV from your device</span>
-                <span className="text-[11px] text-ink-muted/70">PDF, DOC or DOCX · Maximum 5 MB</span>
+                <span className="text-[11px] text-ink-muted/70">PDF, DOC or DOCX · Maximum 3 MB</span>
               </label>
               <input id="cv-upload" name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" onChange={(event) => {
                 const selected = event.target.files?.[0] ?? null;
                 setCvFile(selected);
-                setCvFileError(!selected ? null : selected.size > 5 * 1024 * 1024 ? "Your CV must be 5 MB or smaller." : !/\\.(pdf|doc|docx)$/i.test(selected.name) ? "Please upload a PDF, DOC or DOCX file." : null);
+                setCvFileError(!selected ? null : selected.size > 3 * 1024 * 1024 ? "Your CV must be 3 MB or smaller." : !/\.(pdf|doc|docx)$/i.test(selected.name) ? "Please upload a PDF, DOC or DOCX file." : null);
               }} aria-invalid={Boolean(cvFileError)} aria-describedby="cv-upload-hint" />
               {cvFile ? (
                 <div className="mt-3 flex items-center justify-between gap-3 border-t border-forest-950/10 pt-3">
